@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>کارشناس امنیت سایبری</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 48px;
+            margin: 0 0 10px 0;
+            color: #2d3748;
+        }
+
+        .header p {
+            font-size: 24px;
+            color: #718096;
+            margin: 0;
+        }
+
+        .bio-section {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .bio-section h2 {
+            font-size: 36px;
+            color: #2d3748;
+            margin: 0 0 20px 0;
+            text-align: center;
+        }
+
+        .bio-section p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #4a5568;
+            text-align: justify;
+        }
+
+        .packages-title {
+            text-align: center;
+            color: white;
+            font-size: 42px;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .package-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .package-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .package-card h3 {
+            font-size: 28px;
+            color: #2d3748;
+            margin: 0 0 15px 0;
+        }
+
+        .package-price {
+            font-size: 32px;
+            color: #667eea;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .package-card p {
+            font-size: 16px;
+            color: #718096;
+            line-height: 1.6;
+            margin: 0 0 30px 0;
+        }
+
+        .package-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .package-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .contact-section {
+            text-align: center;
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .contact-section h2 {
+            font-size: 36px;
+            color: #2d3748;
+            margin: 0 0 30px 0;
+        }
+
+        .contact-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 20px 60px;
+            border-radius: 40px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .contact-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 32px;
+            }
+            
+            .header p {
+                font-size: 18px;
+            }
+            
+            .packages-title {
+                font-size: 32px;
+            }
+            
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="container">
+   <div class="header">
+    <h1 id="expert-name">امیرحسین تکاور</h1>
+    <p id="expert-title">کارشناس ارشد امنیت سایبری</p>
+   </div>
+   <div class="bio-section">
+    <h2>درباره من</h2>
+    <p id="bio-text">با بیش از ۱۰ سال تجربه در حوزه امنیت سایبری، متخصص در تست نفوذ، ارزیابی آسیب‌پذیری‌ها و پیاده‌سازی راهکارهای امنیتی برای سازمان‌ها و شرکت‌های مختلف هستم. هدف من کمک به کسب‌وکارها برای محافظت از دارایی‌های دیجیتال و اطلاعات حساس آن‌ها در برابر تهدیدات سایبری است.</p>
+   </div>
+   <h2 class="packages-title">پکیج‌های خدماتی</h2>
+   <div class="packages-grid">
+    <div class="package-card">
+     <div class="package-icon">
+      🛡️
+     </div>
+     <h3 id="package1-title">محافظت از سرور شخص و دیتابیس سایت</h3>
+     <div class="package-price" id="package1-price">
+      روبیکا پیام دهید : 
+     </div>
+     <p id="package1-desc">AMIR_KABUS_7@</p><button class="package-button" onclick="selectPackage('حفاظت')">انتخاب پکیج</button>
+    </div>
+    <div class="package-card">
+     <div class="package-icon">
+      🔒
+     </div>
+     <h3 id="package2-title">Hacker Bloking</h3>
+     <div class="package-price" id="package2-price">
+      1میلیون تومان با پشیبانی 24 ساعته 
+     </div>
+     <p id="package2-desc">پیاده سازی بهترین راهکار ها برای مسدود کردن خودکار هکرها</p><button class="package-button" onclick="selectPackage('Hacker Bloking')">انتخاب پکیج</button>
+    </div>
+    <div class="package-card">
+     <div class="package-icon">
+      🏢
+     </div>
+     <h3 id="package3-title">رفع باگ | bug fix</h3>
+     <div class="package-price" id="package3-price">
+      فیکس کرن باگ
+     </div>
+     <p id="package3-desc">با کمترین هزینه انجام خواهد شد در کمترین زمان ممکن باگ های سایتتون رو به من بسپارید</p><button class="package-button" onclick="selectPackage('رفع باگ | bug fix')">انتخاب پکیج</button>
+    </div>
+   </div>
+   <div class="contact-section">
+    <h2>آماده همکاری با شما هستم</h2><button class="contact-button" id="contact-button" onclick="handleContact()">تماس با من</button>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            expert_name: "امیرحسین تکاور",
+            expert_title: "کارشناس ارشد امنیت سایبری",
+            bio_text: "با بیش از ۱۰ سال تجربه در حوزه امنیت سایبری، متخصص در تست نفوذ، ارزیابی آسیب‌پذیری‌ها و پیاده‌سازی راهکارهای امنیتی برای سازمان‌ها و شرکت‌های مختلف هستم. هدف من کمک به کسب‌وکارها برای محافظت از دارایی‌های دیجیتال و اطلاعات حساس آن‌ها در برابر تهدیدات سایبری است.",
+            package1_title: "محافظت از سرور شخص و دیتابیس سایت",
+            package1_price: "روبیکا پیام دهید",
+            package1_desc: "AMIR_KABUS_7@",
+            package2_title: "Hacker Bloking",
+            package2_price: "1 میلون تومان با پشتیبانی 24 ساعته",
+            package2_desc: "پیاده سازی بهترین راهکار ها برای مسدود کردن هکرها",
+            package3_title: "پکیج سازمانی",
+            package3_price: "5 میلیون تومان",
+            package3_desc: "با کمترین هزینه انجام خواهد شد در کمترین زمان ممکن باگ های سایتتون رو به من بسپارید",
+            contact_button: "تماس با من",
+            background_color: "#667eea",
+            card_color: "#ffffff",
+            text_color: "#2d3748",
+            accent_color: "#667eea",
+            button_color: "#764ba2"
+        };
+
+        async function onConfigChange(config) {
+            document.getElementById('expert-name').textContent = config.expert_name || defaultConfig.expert_name;
+            document.getElementById('expert-title').textContent = config.expert_title || defaultConfig.expert_title;
+            document.getElementById('bio-text').textContent = config.bio_text || defaultConfig.bio_text;
+            
+            document.getElementById('package1-title').textContent = config.package1_title || defaultConfig.package1_title;
+            document.getElementById('package1-price').textContent = config.package1_price || defaultConfig.package1_price;
+            document.getElementById('package1-desc').textContent = config.package1_desc || defaultConfig.package1_desc;
+            
+            document.getElementById('package2-title').textContent = config.package2_title || defaultConfig.package2_title;
+            document.getElementById('package2-price').textContent = config.package2_price || defaultConfig.package2_price;
+            document.getElementById('package2-desc').textContent = config.package2_desc || defaultConfig.package2_desc;
+            
+            document.getElementById('package3-title').textContent = config.package3_title || defaultConfig.package3_title;
+            document.getElementById('package3-price').textContent = config.package3_price || defaultConfig.package3_price;
+            document.getElementById('package3-desc').textContent = config.package3_desc || defaultConfig.package3_desc;
+            
+            document.getElementById('contact-button').textContent = config.contact_button || defaultConfig.contact_button;
+
+            const customFont = config.font_family || defaultConfig.font_family;
+            if (customFont) {
+                document.body.style.fontFamily = `${customFont}, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif`;
+            }
+
+            const baseSize = config.font_size || 16;
+            document.querySelector('.header h1').style.fontSize = `${baseSize * 3}px`;
+            document.querySelector('.header p').style.fontSize = `${baseSize * 1.5}px`;
+            document.querySelector('.bio-section h2').style.fontSize = `${baseSize * 2.25}px`;
+            document.querySelector('.bio-section p').style.fontSize = `${baseSize * 1.125}px`;
+            document.querySelector('.packages-title').style.fontSize = `${baseSize * 2.625}px`;
+            document.querySelectorAll('.package-card h3').forEach(el => el.style.fontSize = `${baseSize * 1.75}px`);
+            document.querySelectorAll('.package-price').forEach(el => el.style.fontSize = `${baseSize * 2}px`);
+            document.querySelectorAll('.package-card p').forEach(el => el.style.fontSize = `${baseSize}px`);
+            document.querySelector('.contact-section h2').style.fontSize = `${baseSize * 2.25}px`;
+
+            const bgColor = config.background_color || defaultConfig.background_color;
+            document.body.style.background = `linear-gradient(135deg, ${bgColor} 0%, ${config.button_color || defaultConfig.button_color} 100%)`;
+
+            const cardColor = config.card_color || defaultConfig.card_color;
+            document.querySelectorAll('.header, .bio-section, .package-card, .contact-section').forEach(el => {
+                el.style.background = cardColor;
+            });
+
+            const textColor = config.text_color || defaultConfig.text_color;
+            document.querySelectorAll('.header h1, .bio-section h2, .package-card h3, .contact-section h2').forEach(el => {
+                el.style.color = textColor;
+            });
+
+            const accentColor = config.accent_color || defaultConfig.accent_color;
+            document.querySelectorAll('.package-price').forEach(el => {
+                el.style.color = accentColor;
+            });
+
+            const buttonColor = config.button_color || defaultConfig.button_color;
+            document.querySelectorAll('.package-button, .contact-button').forEach(el => {
+                el.style.background = `linear-gradient(135deg, ${accentColor} 0%, ${buttonColor} 100%)`;
+            });
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.background_color || defaultConfig.background_color,
+                        set: (value) => {
+                            config.background_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.card_color || defaultConfig.card_color,
+                        set: (value) => {
+                            config.card_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ card_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.text_color || defaultConfig.text_color,
+                        set: (value) => {
+                            config.text_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.accent_color || defaultConfig.accent_color,
+                        set: (value) => {
+                            config.accent_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ accent_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.button_color || defaultConfig.button_color,
+                        set: (value) => {
+                            config.button_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ button_color: value });
+                            }
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: {
+                    get: () => config.font_family || defaultConfig.font_family,
+                    set: (value) => {
+                        config.font_family = value;
+                        if (window.elementSdk) {
+                            window.elementSdk.setConfig({ font_family: value });
+                        }
+                    }
+                },
+                fontSizeable: {
+                    get: () => config.font_size || 16,
+                    set: (value) => {
+                        config.font_size = value;
+                        if (window.elementSdk) {
+                            window.elementSdk.setConfig({ font_size: value });
+                        }
+                    }
+                }
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["expert_name", config.expert_name || defaultConfig.expert_name],
+                ["expert_title", config.expert_title || defaultConfig.expert_title],
+                ["bio_text", config.bio_text || defaultConfig.bio_text],
+                ["package1_title", config.package1_title || defaultConfig.package1_title],
+                ["package1_price", config.package1_price || defaultConfig.package1_price],
+                ["package1_desc", config.package1_desc || defaultConfig.package1_desc],
+                ["package2_title", config.package2_title || defaultConfig.package2_title],
+                ["package2_price", config.package2_price || defaultConfig.package2_price],
+                ["package2_desc", config.package2_desc || defaultConfig.package2_desc],
+                ["package3_title", config.package3_title || defaultConfig.package3_title],
+                ["package3_price", config.package3_price || defaultConfig.package3_price],
+                ["package3_desc", config.package3_desc || defaultConfig.package3_desc],
+                ["contact_button", config.contact_button || defaultConfig.contact_button]
+            ]);
+        }
+
+        function selectPackage(packageName) {
+            const message = document.createElement('div');
+            message.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); z-index: 1000; text-align: center;';
+            message.innerHTML = `
+                <h3 style="margin: 0 0 20px 0; color: #2d3748; font-size: 24px;">شما ${packageName} را انتخاب کردید</h3>
+                <p style="margin: 0 0 30px 0; color: #718096; font-size: 16px;">پیام دهید حتما پاسخگوی شما هستم</p>
+                <button onclick="this.parentElement.remove(); document.getElementById('overlay').remove();" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 12px 30px; border-radius: 25px; font-size: 16px; cursor: pointer;">متوجه شدم</button>
+            `;
+            
+            const overlay = document.createElement('div');
+            overlay.id = 'overlay';
+            overlay.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999;';
+            overlay.onclick = () => {
+                message.remove();
+                overlay.remove();
+            };
+            
+            document.body.appendChild(overlay);
+            document.body.appendChild(message);
+        }
+
+        function handleContact() {
+            const message = document.createElement('div');
+            message.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); z-index: 1000; text-align: center; max-width: 400px;';
+            message.innerHTML = `
+                <h3 style="margin: 0 0 20px 0; color: #2d3748; font-size: 24px;">راه‌های ارتباطی</h3>
+                <p style="margin: 0 0 10px 0; color: #718096; font-size: 16px;">📧 ایمیل: v01409506@gmail.com</p>
+                <p style="margin: 0 0 10px 0; color: #718096; font-size: 16px;">📱 تلفن: 09944884072</p>
+                <p style="margin: 0 0 30px 0; color: #718096; font-size: 16px;">💬 روبیکا: AMIR_KABUS_7@ </p>
+                <button onclick="this.parentElement.remove(); document.getElementById('contact-overlay').remove();" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 12px 30px; border-radius: 25px; font-size: 16px; cursor: pointer;">بستن</button>
+            `;
+            
+            const overlay = document.createElement('div');
+            overlay.id = 'contact-overlay';
+            overlay.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999;';
+            overlay.onclick = () => {
+                message.remove();
+                overlay.remove();
+            };
+            
+            document.body.appendChild(overlay);
+            document.body.appendChild(message);
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99c719d1b36f5d8b',t:'MTc2Mjc5Mzk3MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
